@@ -1,0 +1,9 @@
+Mon Dec 14 11:35:07 UTC 2026
+735b4e58fd9db606066a70ff2dfd6144b6873862
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Version 1.62.0
+$ python tests/acceptance.py
+1–19, 21 OK
+20, 22–24 OK
+Отказ хранилища OK, ошибок JS нет
+Exit code: 0
