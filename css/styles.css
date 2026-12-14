@@ -1,0 +1,101 @@
+:root {
+  --red: #CF202E;
+  --gray: #686868;
+  --line: 1px solid #EEE;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #151515;
+  background: #FFF;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0 auto;
+  width: min(640px, 100% - 32px);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+header, footer { text-align: center }
+header { padding: clamp(42px, 11vh, 112px) 0 clamp(36px, 7vh, 76px) }
+h1 { margin: 10px 0 0; font-size: clamp(32px, 5vw, 40px); letter-spacing: -.04em }
+p { margin: 0 }
+header p { color: var(--red); font-size: 19px; font-weight: 500 }
+main { border-top: var(--line); margin-bottom: 36px }
+details { border-bottom: var(--line) }
+summary, button { cursor: pointer; color: inherit; background: transparent; border: 0 }
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 21px 10px;
+  font-size: 19px;
+  font-weight: 600;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: "";
+  margin: -4px 4px 0 auto;
+  width: 9px;
+  height: 9px;
+  border: solid var(--gray);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[open] > summary::after { transform: rotate(225deg); margin-top: 5px }
+svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+summary svg, .toggle svg { width: 24px; height: 24px }
+summary svg, #clear, #warning, [role=status] { color: var(--red) }
+#count { font-size: 15px; color: var(--gray); font-weight: 500; font-variant-numeric: tabular-nums }
+#warning:not(:empty), [role=status]:not(:empty), #empty { padding: 16px 0; text-align: center }
+#empty { color: var(--gray); padding-bottom: 32px }
+button, input { font: inherit; min-height: 44px; border-radius: 8px; min-width: 0 }
+button { min-width: 44px; padding: 0; color: var(--gray) }
+button svg { vertical-align: middle }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px }
+form { display: flex; padding: 4px 2px 18px; gap: 8px; width: 100% }
+input { flex: 1; border: 1px solid #aaa; padding: 8px 12px }
+form button { padding: 0 14px; font-weight: 500; background: #f4f4f4; color: inherit }
+form button:first-of-type { background: var(--red); color: white }
+ul { padding: 0; margin: 0; list-style: none }
+li { display: flex; align-items: center; padding: 7px 0; border-top: var(--line) }
+li form { padding: 6px 2px }
+.toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  padding: 0 8px 0 10px;
+  text-align: start;
+  color: inherit;
+}
+.toggle span { min-width: 0; flex: 1; overflow-wrap: anywhere; white-space: pre-wrap }
+.toggle svg { color: #878787 }
+.toggle path { stroke: transparent }
+[aria-pressed=true] svg { color: var(--red); fill: var(--red) }
+[aria-pressed=true] path { stroke: white }
+[aria-pressed=true] span { color: var(--gray); text-decoration: line-through }
+#clear { margin: 8px 10px 14px; font-weight: 500 }
+footer { margin-top: auto; padding-bottom: 26px; font-size: 13px; color: var(--gray) }
+footer img { display: block; margin: 8px auto; border-radius: 12px }
+@media (hover: hover) {
+  summary:hover, li button:hover { background: #fafafa }
+  .edit:hover, .remove:hover { color: var(--red) }
+  #clear:hover { text-decoration: underline }
+}
+@media (max-width: 560px) {
+  form { flex-wrap: wrap }
+  input { flex-basis: 100% }
+  form button { flex: 1 }
+  summary, .toggle { padding-left: 6px; gap: 10px }
+  summary { font-size: 17px }
+}
